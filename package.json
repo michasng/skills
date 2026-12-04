@@ -11,9 +11,12 @@
   "scripts": {
     "check-frontmatter": "node scripts/check-frontmatter.mjs",
     "format": "prettier --ignore-unknown --write .",
-    "format:check": "prettier --ignore-unknown --check ."
+    "format:check": "prettier --ignore-unknown --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0",
     "prettier": "^3.5.3",
     "yaml": "^2.9.1"
   },
