@@ -7,8 +7,8 @@ on:
       - main
 
 jobs:
-  frontmatter:
-    name: SKILL.md frontmatter
+  check:
+    name: Format and lint
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -27,6 +27,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm run format:check
 
       - name: Check frontmatter
         run: pnpm run check-frontmatter
