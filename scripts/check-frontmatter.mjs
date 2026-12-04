@@ -2,9 +2,10 @@
 // installer uses, so a skill that would be skipped on install fails here first.
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseDocument } from "yaml";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 
 function* skillFiles(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -39,7 +40,7 @@ for (const file of skillFiles(join(root, "skills"))) {
 if (failures.length > 0) {
   console.error(failures.join("\n"));
   console.error(
-    `\n${failures.length} SKILL.md frontmatter error(s). Quote any value containing ": " or starting with a YAML indicator character.`,
+    `\n${failures.length} SKILL.md frontmatter error(s). Quote any value containing ": " or starting with a YAML indicator character.`
   );
   process.exit(1);
 }
