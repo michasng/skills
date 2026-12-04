@@ -81,5 +81,6 @@ General workflow tools, not code-specific.
 
 **Model-invoked**
 
+- **[asking](./skills/productivity/asking/SKILL.md)**: Ask the user questions in plain text, instead of the harness's ask-user or question tool.
 - **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.

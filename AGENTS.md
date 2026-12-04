@@ -13,4 +13,6 @@ No em-dashes anywhere in this repo's prose (`SKILL.md` files, `README.md`, ADRs,
 
 Every skill that dispatches a subagent says to start it with a fresh context window. Some harnesses fork the parent conversation by default, and a fork inherits the parent's context, which is what the subagent was meant to escape.
 
+Whenever you need to ask the user anything, call the Skill tool with `asking`. Every skill that asks the user anything calls the Skill tool with `asking` too.
+
 Default to `pnpm` for package manager commands and examples in this repo.
