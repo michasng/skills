@@ -19,7 +19,13 @@ Follow these rules when interacting with Git.
 - Never bypass or disable checks (e.g. `--no-verify`)
 - Do not push, merge, or rewrite Git history unless explicitly asked
 - Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
-  - Types e.g. `chore`, `fix`, `feat`; append `!` for a breaking change
+  - Types (append `!` for a breaking change):
+    - `feat`: new user-facing capability or public API
+    - `fix`: bug fix in shipped code (not broken tests, CI, or docs)
+    - `refactor`: restructures code while preserving external behavior (never breaking)
+    - `perf`: improves performance while preserving external behavior
+    - `chore`: maintenance, tooling, config, or dependencies with no shipped behavior change
+    - `docs`, `test`, `ci`, `build`: changes scoped strictly to that area
   - Body: Explain context briefly
   <!-- with-external-issue-tracker -->
   - Footer: reference the issue ID: `Refs: PROJ-123`
