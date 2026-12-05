@@ -18,4 +18,4 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 
 - **[asking](./asking/SKILL.md)**: Ask the user questions in plain text, instead of the harness's ask-user or question tool.
 - **[grilling](./grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved.
-- **[writing-for-agents](./writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+- **[writing-for-agents](./writing-for-agents/SKILL.md)**: Writing documents for agents: skills, `AGENTS.md`, and any doc an agent reaches by a pointer.
