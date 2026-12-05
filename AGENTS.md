@@ -16,3 +16,17 @@ Every skill that dispatches a subagent says to start it with a fresh context win
 Whenever you need to ask the user anything, call the Skill tool with `asking`. Every skill that asks the user anything calls the Skill tool with `asking` too.
 
 Default to `pnpm` for package manager commands and examples in this repo.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live as local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-label vocabulary, recorded as a `Status:` line in each issue file. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
