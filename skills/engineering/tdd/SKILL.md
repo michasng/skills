@@ -7,7 +7,7 @@ description: Test-driven development. Use when the user wants to build features 
 
 TDD is the red → green loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
-Follow the repo's testing instructions. When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+Follow the repo's testing instructions.
 
 ## Seams: where tests go
 
