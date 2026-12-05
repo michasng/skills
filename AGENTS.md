@@ -17,16 +17,8 @@ Whenever you need to ask the user anything, call the Skill tool with `asking`. E
 
 Default to `pnpm` for package manager commands and examples in this repo.
 
-## Agent skills
+## Documentation
 
-### Issue tracker
-
-Issues live as local markdown files under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default five-label vocabulary, recorded as a `Status:` line in each issue file. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+- Follow `docs/domain.md` when exploring the codebase
+- Follow `docs/issue-tracker.md` when reading, creating, or updating issues
+- Follow `docs/triage-labels.md` when triaging or labelling issues
