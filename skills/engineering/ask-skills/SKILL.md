@@ -96,4 +96,4 @@ Off the main flow entirely.
 
 ## Precondition
 
-**`/setup-for-agents`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+**`/setup-for-agents`**: run once per repo to seed the domain glossary and create or merge agent instructions, the issue tracker and triage labels. Custom issue trackers also work.

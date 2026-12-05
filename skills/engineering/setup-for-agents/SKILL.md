@@ -1,16 +1,17 @@
 ---
 name: setup-for-agents
-description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
+description: "Set up this repo for agents: seed the domain glossary and create or merge instructions, the issue tracker and triage labels. Run once per repo."
 disable-model-invocation: true
 ---
 
 # Setup for Agents
 
-Scaffold the per-repo configuration that the engineering skills assume:
+Scaffold the per-repo agent instructions and `docs/` that engineering skills and general agents assume:
 
-- **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
-- **Triage labels**: the strings used for the five canonical triage roles
-- **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
+- **`AGENTS.md`**: repo instructions and pointers to `docs/`
+- **Domain glossary**: `GLOSSARY.md` (or `GLOSSARY-MAP.md`) via `domain-modeling`, plus `docs/domain.md`
+- **Issue tracker and triage labels**: `docs/issue-tracker.md` and (when `triage` is installed) `docs/triage-labels.md`
+- **Git and testing instructions**: `docs/git.md` and `docs/testing.md`
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -20,22 +21,28 @@ This is a prompt-driven skill, not a deterministic script. Explore, present what
 
 Look at the current repo to understand its starting state. Read whatever exists; don't assume:
 
-- `git remote -v` and `.git/config`: is this a GitHub repo? Which one?
-- `AGENTS.md` at the repo root: does it exist? Is there already an `## Agent skills` section in it?
-- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, and the legacy `CONTEXT.md` / `CONTEXT-MAP.md`. If a legacy file exists, offer to `git mv` it to its `GLOSSARY` name and rewrite those names in `docs/agents/domain.md`.
-- `docs/adr/` and any `src/*/docs/adr/` directories
-- `docs/agents/`: does this skill's prior output already exist?
+- `git remote -v` and `.git/config`: is this a GitHub or GitLab repo? Which one?
+- `AGENTS.md` at the repo root: does it exist, and what instructions does it already contain?
+- `GLOSSARY.md` and `GLOSSARY-MAP.md` at the repo root, plus `docs/adr/` and any `src/*/docs/adr/` directories
+- `docs/`: does prior setup output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
-- Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all.
+- Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether the Triage labels section runs at all.
 - Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
+- Repo context: project overview, verification commands, tech stack, and test setup (from README, manifests, scripts, and existing files).
 
-### 2. Present findings and ask
+### 2. Domain glossary
+
+If neither `GLOSSARY.md` nor `GLOSSARY-MAP.md` exists yet, call the Skill tool with `domain-modeling` to establish the initial glossary before continuing.
+
+### 3. Present findings and ask
 
 Summarise what's present and what's missing. Call the Skill tool with `asking` to ask about every applicable section.
 
-Give a one-line explainer only when the choice genuinely branches; skip a section entirely when exploration already settled it (Section B when `triage` isn't installed, Section C when there's no monorepo).
+Give a one-line explainer only when the choice genuinely branches; skip a section entirely when exploration already settled it (Triage labels when `triage` isn't installed, Domain docs when there's no monorepo).
 
-**Section A: Issue tracker.**
+**Section A: Template placeholders.** Draft values for any bracketed placeholders in the templates from what exploration found. Ask if the repo is empty or anything is missing or unclear.
+
+**Section B: Issue tracker.**
 
 > Explainer: The "issue tracker" is where issues live for this repo. Skills like `to-tickets`, `triage`, and `to-spec` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
@@ -46,11 +53,11 @@ Default posture: these skills were designed for GitHub. If a `git remote` points
 - **Local markdown**: issues live as files under `.scratch/<feature>/` in this repo (good for solo projects or repos without a remote)
 - **Other** (Jira, Linear, etc.): ask the user to describe the workflow in one paragraph; the skill will record it as freeform prose
 
-Record the choice in `docs/agents/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
+Record the choice in `docs/issue-tracker.md`. The GitHub and GitLab templates carry a "PRs as a request surface" flag, defaulted **off**. Leave it off and don't raise it: a user who wants external PRs in the triage queue can flip the flag in the file later.
 
 A GitHub or GitLab tracker needs a reachable repo. When the user picks one and no `git remote` points at that host, get the repo URL from them and wire it up (`git init` if needed, `git remote add origin <url>`) before going further. Done when `gh repo view` / `glab repo view` prints the project from inside this directory; if it can't, stop and tell the user what's missing.
 
-**Section B: Triage label vocabulary.** Skip this section entirely if the `triage` skill isn't installed (exploration told you), since an uninstalled skill needs no labels.
+**Section C: Triage label vocabulary.** Skip this section entirely if the `triage` skill isn't installed (exploration told you), since an uninstalled skill needs no labels.
 
 If it is installed, ask exactly one question:
 
@@ -58,57 +65,35 @@ If it is installed, ask exactly one question:
 
 The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so `triage` applies existing labels instead of creating duplicates.
 
-**Section C: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
+**Section D: Domain docs.** Default to **single-context** (one `GLOSSARY.md` + `docs/adr/` at the repo root). This fits almost every repo; write it without asking.
 
 Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
 
-### 3. Confirm and edit
+**Section E: Testing and tech stack.** Never skip `docs/testing.md` silently. If exploration couldn't determine the tech stack (for example, an empty or nearly empty repo), ask the user which tech stack they plan to use, or whether this repo won't have automated tests.
 
-Show the user a draft of:
+**Section F: Contradictions with existing `AGENTS.md`.** If `AGENTS.md` already exists and any existing instruction contradicts [agent-instructions.md](./agent-instructions.md), list each contradiction and ask the user how to resolve it via `asking`.
 
-- The `## Agent skills` block to add to `AGENTS.md`
-- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
+### 4. Confirm
 
-Let them edit before writing.
+Show the user a draft of `AGENTS.md` (or the merged changes if it already exists) and each file to write under `docs/`. Let them edit before writing.
 
-### 4. Write
+### 5. Write
 
-Edit `AGENTS.md` at the repo root (creating it if it doesn't exist). If an `## Agent skills` block already exists in `AGENTS.md`, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
+For every template in this skill folder that applies, fill in any bracketed placeholders, resolve conditional blocks (`<!-- ... -->`) based on the choices above, and strip all fence comments from the written files.
 
-The block:
+**`AGENTS.md`** (from [agent-instructions.md](./agent-instructions.md)):
 
-```markdown
-## Agent skills
+- On GitLab, add "Write merge request (MR) descriptions with the `pr` skill." to the `docs/issue-tracker.md` line.
+- If `AGENTS.md` already exists, edit it in-place rather than overwriting: merge in missing sections from the template, preserve non-contradicting existing rules, and apply the resolutions agreed in Section F for any contradictions.
 
-### Issue tracker
+**`docs/` files:**
 
-[one-line summary of where issues are tracked]. See `docs/agents/issue-tracker.md`.
+- `docs/issue-tracker.md`: from the matching tracker template ([GitHub](./issue-tracker-github.md), [GitLab](./issue-tracker-gitlab.md), [local](./issue-tracker-local.md)), or written from scratch for "other".
+- `docs/triage-labels.md`: from [triage-labels.md](./triage-labels.md) (only if `triage` is installed), with the agreed labels filled in. When Section C ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
+- `docs/domain.md`: from [domain.md](./domain.md), keeping only the layout chosen in Section D.
+- `docs/git.md`: from [git.md](./git.md), keeping external issue-tracker rules for GitHub, GitLab, or Other and dropping them for Local markdown.
+- `docs/testing.md`: from [testing.md](./testing.md) (omit only when the user confirmed the repo won't have tests). Keep only the stack section(s) matching the repo's tech stack; if the stack isn't listed, replace the stack block with a concise section akin to the listed ones.
 
-### Triage labels
+### 6. Done
 
-[one-line summary of the label vocabulary]. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-[one-line summary of layout: "single-context" or "multi-context"]. See `docs/agents/domain.md`.
-```
-
-On GitLab, end the `### Issue tracker` summary with: "Write merge request (MR) descriptions with the `pr` skill."
-
-Include the `### Triage labels` sub-block, and write `docs/agents/triage-labels.md`, only when `triage` is installed and Section B ran. When it isn't, both are omitted.
-
-When Section B ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
-
-Then write the docs files using the seed templates in this skill folder as a starting point:
-
-- [issue-tracker-github.md](./issue-tracker-github.md): GitHub issue tracker
-- [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
-- [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
-- [triage-labels.md](./triage-labels.md): label mapping (only if `triage` is installed)
-- [domain.md](./domain.md): domain doc consumer rules + layout. Keep only the blocks fenced by the layout chosen in Section C (`<!-- single-context -->` or `<!-- multi-context -->`), and strip every fence comment from the written file.
-
-For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
-
-### 5. Done
-
-Tell the user the setup is complete. Mention they can edit `docs/agents/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.
+Tell the user setup is complete. Mention they can edit `AGENTS.md` and `docs/*.md` directly later; re-running this skill is only necessary if they want to switch issue trackers or restart from scratch.

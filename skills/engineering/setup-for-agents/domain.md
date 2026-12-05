@@ -1,6 +1,6 @@
 # Domain Docs
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+How to consume domain documentation.
 
 ## Before exploring, read these
 
@@ -23,7 +23,7 @@ How the engineering skills should consume this repo's domain documentation when 
 
 <!-- /multi-context -->
 
-If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. The `/domain-modeling` skill (reached via `/grill-with-docs` and `/improve-codebase-architecture`) creates them lazily when terms or decisions actually get resolved.
+If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront.
 
 ## File structure
 
