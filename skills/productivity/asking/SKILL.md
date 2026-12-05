@@ -10,17 +10,19 @@ When you have multiple independent questions, ask all of them in a single messag
 Format questions like so:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple options>
 
 ➡️ <your recommended answer>
 
 ---
 
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple options>
 
 ➡️ <your recommended answer>
 ```
 
 Word each question so "yes" accepts your recommended answer. For open-ended questions with no sensible default, omit `➡️` or offer a suggestion.
+
+Name known alternative options.
 
 The user may answer in any order, one at a time, or only a subset. Keep every unanswered question open and re-ask or fold it into your next message; never treat silence or your recommendation as an answer.
