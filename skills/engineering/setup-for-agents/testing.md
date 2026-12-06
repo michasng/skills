@@ -1,7 +1,5 @@
 # Testing Instructions
 
-Follow these rules when writing or reviewing tests.
-
 ## General Rules
 
 - Verify at the cheapest meaningful test level: unit, component, integration, or acceptance

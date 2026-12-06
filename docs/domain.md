@@ -1,8 +1,6 @@
-# Domain Docs
+# How to consume domain docs
 
-How to consume domain documentation.
-
-## Before exploring, read these
+## Before exploring, planning, or writing, read these
 
 - **`GLOSSARY.md`** at the repo root
 - **`docs/adr/`**: read ADRs that touch the area you're about to work in.

@@ -11,7 +11,7 @@ Scaffold the per-repo agent instructions and `docs/` that engineering skills and
 - **`AGENTS.md`**: repo instructions and pointers to `docs/`
 - **Domain glossary**: `GLOSSARY.md` (or `GLOSSARY-MAP.md`) via `domain-modeling`, plus `docs/domain.md`
 - **Issue tracker and triage labels**: `docs/issue-tracker.md` and (when `triage` is installed) `docs/triage-labels.md`
-- **Git and testing instructions**: `docs/git.md` and `docs/testing.md`
+- **Coding standards, Git, and testing instructions**: `docs/coding-standards.md`, `docs/git.md`, and `docs/testing.md`
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -28,7 +28,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether the Triage labels section runs at all.
 - Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
-- Repo context: project overview, verification commands, tech stack, and test setup (from README, manifests, scripts, and existing files).
+- Repo context: project overview, tech stack, and test setup (from README, manifests, scripts, and existing files).
 
 ### 2. Domain glossary
 
@@ -91,6 +91,7 @@ For every template in this skill folder that applies, fill in any bracketed plac
 - `docs/issue-tracker.md`: from the matching tracker template ([GitHub](./issue-tracker-github.md), [GitLab](./issue-tracker-gitlab.md), [local](./issue-tracker-local.md)), or written from scratch for "other".
 - `docs/triage-labels.md`: from [triage-labels.md](./triage-labels.md) (only if `triage` is installed), with the agreed labels filled in. When Section C ran on GitHub or GitLab, create each configured label the tracker lacks (`gh label create` / `glab label create`).
 - `docs/domain.md`: from [domain.md](./domain.md), keeping only the layout chosen in Section D.
+- `docs/coding-standards.md`: from [coding-standards.md](./coding-standards.md).
 - `docs/git.md`: from [git.md](./git.md), keeping external issue-tracker rules for GitHub, GitLab, or Other and dropping them for Local markdown.
 - `docs/testing.md`: from [testing.md](./testing.md) (omit only when the user confirmed the repo won't have tests). Keep only the stack section(s) matching the repo's tech stack; if the stack isn't listed, replace the stack block with a concise section akin to the listed ones.
 

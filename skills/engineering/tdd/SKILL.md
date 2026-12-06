@@ -5,9 +5,9 @@ description: Test-driven development. Use when the user wants to build features 
 
 # Test-Driven Development
 
-TDD is the red → green loop. Every section applies on every cycle: consult them before and during the loop, not after.
+Before starting, read and follow the repo's **coding standards**, **testing instructions**, and **domain docs** (if available).
 
-Follow the repo's testing instructions.
+TDD is the red → green loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
 ## Seams: where tests go
 

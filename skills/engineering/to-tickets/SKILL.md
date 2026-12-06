@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # To Tickets
 
-Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
+Before starting, read and follow the repo's **issue tracker** and **triage labels** (if not configured, tell the user to run `/setup-for-agents`), plus its **coding standards** and **domain docs** (if available).
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-for-agents`.
+Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
 ## Process
 

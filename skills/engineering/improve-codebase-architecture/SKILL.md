@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Improve Codebase Architecture
 
+Before starting, read and follow the repo's **coding standards** and **domain docs** (if available).
+
 Surface architectural friction and propose **deepening opportunities**: refactors that turn shallow modules into deep ones. The aim is testability and AI-navigability.
 
 This command is _informed_ by the project's domain model and built on a shared design vocabulary:

@@ -4,11 +4,9 @@ description: "Implement the result of /to-spec and /to-tickets in code."
 disable-model-invocation: true
 ---
 
+Before starting, read and follow the repo's **issue tracker** (if not configured, tell the user to run `/setup-for-agents`), plus its **coding standards**, **testing instructions**, **Git instructions**, and **domain docs** (if available).
+
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
-
-The issue tracker should have been provided to you. If not, tell the user to run `/setup-for-agents`.
-
-Follow the repo's Git instructions for branches, commits, and merges, and its testing instructions when writing tests.
 
 The goal is the entire spec implemented on a single **integration branch**, with every ticket resolved the way the issue tracker closes work.
 

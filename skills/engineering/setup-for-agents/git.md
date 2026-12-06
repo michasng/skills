@@ -1,7 +1,5 @@
 # Git Instructions
 
-Follow these rules when interacting with Git.
-
 <!-- with-external-issue-tracker -->
 
 - Use the ID of the issue you are working on; ask if it is unknown

@@ -1,7 +1,5 @@
 # Git Instructions
 
-Follow these rules when interacting with Git.
-
 - Follow [Conventional Branch](https://conventionalbranch.org/)
   - `<type>/<description>`
   - Types: `feat/`, `fix/`, `hotfix/`, `release/`, `chore/`
