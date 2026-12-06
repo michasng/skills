@@ -1,38 +1,64 @@
 # Git Instructions
 
+- Commit in atomic units
+- Run all hooks and checks; never bypass them (e.g. `--no-verify`)
+- Only push, merge, or rewrite Git history when explicitly asked
+
 <!-- with-external-issue-tracker -->
 
 - Use the ID of the issue you are working on; ask if it is unknown
 
 <!-- /with-external-issue-tracker -->
 
-- Follow [Conventional Branch](https://conventionalbranch.org/)
-  - `<type>/<description>`
-  - Types: `feat/`, `fix/`, `hotfix/`, `release/`, `chore/`
-  - Descriptions use lowercase alphanumerics, hyphens, and dots
-  <!-- with-external-issue-tracker -->
-  - Include issue ID: `feat/proj-123-add-login-page`
-  <!-- /with-external-issue-tracker -->
-- Commit in atomic units
-- Never bypass or disable checks (e.g. `--no-verify`)
-- Do not push, merge, or rewrite Git history unless explicitly asked
-- Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
-  - Types (append `!` for a breaking change):
-    - `feat`: new user-facing capability or public API
-    - `fix`: bug fix in shipped code (not broken tests, CI, or docs)
-    - `refactor`: restructures code while preserving external behavior (never breaking)
-    - `perf`: improves performance while preserving external behavior
-    - `chore`: maintenance, tooling, config, or dependencies with no shipped behavior change
-    - `docs`, `test`, `ci`, `build`: changes scoped strictly to that area
-  - Body: Explain context briefly
-  <!-- with-external-issue-tracker -->
-  - Footer: reference the issue ID: `Refs: PROJ-123`
-  <!-- /with-external-issue-tracker -->
+## Follow [Conventional Branch](https://conventionalbranch.org/)
+
+- `<type>/<description>`
+- Types: `feat/`, `fix/`, `hotfix/`, `release/`, `chore/`
+- Descriptions use lowercase alphanumerics, hyphens, and dots
+
+<!-- with-external-issue-tracker -->
+
+- Include issue ID: `feat/proj-123-add-login-page`
+
+<!-- /with-external-issue-tracker -->
+
+## Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
 ```
-<type>: extremely concise summary
+<type>: summary
 
 [optional body]
 
 [optional footer(s)]
 ```
+
+<!-- with-external-issue-tracker -->
+
+Footer: reference the issue ID: `Refs: PROJ-123`
+<!-- /with-external-issue-tracker -->
+
+### Types
+
+Append `!` for a breaking change.
+
+- `feat`: new user-facing capability or public API
+- `fix`: bug fix in shipped code (not broken tests, CI, or docs)
+- `refactor`: restructures code while preserving external behavior (never breaking)
+- `perf`: improves performance while preserving external behavior
+- `chore`: maintenance, tooling, config, or dependencies with no shipped behavior change
+- `docs`, `test`, `ci`, `build`: changes scoped strictly to that area
+
+### Extremely concise summary
+
+- Name one change; needing `and` signals a missing unifying concept or a non-atomic commit to split
+- Omit file names; the diff already shows them
+- Put "why" and rationale in the body when needed
+
+Bad: `feat: integrate SAML and OAuth authentication providers into the login page`
+Good: `feat: add SSO to login page`
+
+Bad: `fix: use fileURLToPath in check-frontmatter.mjs for Windows compatibility`
+Good: `fix: use fileURLToPath for Windows`
+
+Bad: `refactor: use composition in validators and simplify form handling`
+Good: `refactor: compose validators` then `refactor: simplify form handling`
