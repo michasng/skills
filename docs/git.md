@@ -1,6 +1,6 @@
 # Git Instructions
 
-- Commit in atomic units
+- **Atomic Commits**: Make changes in the smallest cohesive increments that leave the project usable
 - Run all hooks and checks; never bypass them (e.g. `--no-verify`)
 - Only push, merge, or rewrite Git history when explicitly asked
 
