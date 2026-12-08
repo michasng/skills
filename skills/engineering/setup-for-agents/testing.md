@@ -2,108 +2,73 @@
 
 ## General Rules
 
+- Add or update tests with every behavior change
 - Verify at the cheapest meaningful test level: unit, component, integration, or acceptance
-- Cover module boundaries and cross-module contracts at a higher level (component, integration, or acceptance), not only with unit tests
-- Cover behavior, not data; don't duplicate declarations in tests
-- Tests must be independent of execution order
-- Setup a minimal, consistent testing environment
-- Cleanup to release resources, not as a prerequisite for isolation
-- Follow Arrange-Act-Assert (AAA)
-  - Arrange: Prepare testing data and dependencies
-  - Act: Exactly the action under test
-  - Assert: Verify expected behavior
-- Assert on:
-  - Public contracts
-    - Precise return values
-    - Exceptions and their messages
-    - Side effects and state changes
-    - Required calls to external dependencies
-  - Invariants that are not statically guaranteed (for example by the type system)
-- Do not assert on implementation details that may break on internal refactoring
-  - Internal call counts
-  - Intermediate or private states
-- If internals require coverage, extract a separate unit (single responsibility principle) or test them by way of the public contract
-- Do not use comments or docstrings unless they provide non-obvious context
+- Cover module boundaries and cross-module contracts at component, integration, or acceptance level, not only with unit tests
+- Cover behavior, not data; avoid duplicating declarations in tests
+- Keep tests isolated and order-independent; use cleanup only to release resources, not to restore isolation
+- Never use arbitrary waits; await the specific concrete future, promise, or event, or advance fake time explicitly
+- Follow **Arrange-Act-Assert (AAA)** and avoid conditionals in tests (split into separate tests instead)
+- Assert on **public contracts** (precise return values, exceptions and messages, state changes, required external calls) and invariants not statically guaranteed by the type system, never on implementation details (internal call counts, private or intermediate state)
+- If internals need direct coverage, extract a separate unit or test them through the public contract
 
 ## Unit Tests
 
-- Keep units small and focused
-- Use dependency injection
-  - Avoid self-created dependencies, singletons and service locators
-  - Pass dependencies explicitly by way of constructor or method injection
 - Cover only the specific unit
-  - Prefer simple stubs and fakes over complex mocks
-  - Only use mocks, spies and interaction assertions when the interaction is part of the contract
-- Derive test cases from requirements, boundary values and relevant code paths
+  - Prefer simple stubs and fakes over mocks
+  - Assert on interactions (mocks, spies) only when the interaction is part of the contract
+- Cover requirements, boundary values, and relevant code paths
 - Use only as much test data and helper code as necessary
 
 <!-- by-tech-stack -->
 
 ## Python / Pytest
 
-- Name test files `test_<filename>.py`
+- Mirror the production directory structure, naming test files `test_<filename>.py`
 - Structure
-  - The test directory structure should match the production code
-  - Use a class to group tests per unit (class, method or function),
-    like `class Test<Unit>`
-  - Use meaningful test names that include the business scenario,
-    like `test_given_<precondition>` or `test_when_<description_of_parameters>`
-  - Do not include the expected result in the name (`_then_<expected_result>`);
-    assertions already express it
-- Avoid fixtures if they can be represented by constants or function calls
-- Parametrization
-  - Use `@pytest.mark.parametrize` for logically equivalent cases with different parameters
-  - Name complex cases by way of `pytest.param(..., id="some_name")`
-  - Avoid parametrizing logically different cases
-  - Do not use conditionals in tests; split the test instead
-- Only use `patch` and `monkeypatch` for intentionally tight coupling;
-  prefer dependency injection for loose coupling
+  - Group tests per unit in a class, like `class Test<Unit>`
+  - Name tests after the business scenario, like `test_given_<precondition>` or `test_when_<scenario>`
+  - Omit the expected result from the name (`_then_...`); assertions already express it
+- Prefer constants or helper functions over fixtures when a fixture adds no lifecycle value
+- Use `@pytest.mark.parametrize` only for logically equivalent cases; name complex cases with `pytest.param(..., id="...")`
+- Prefer dependency injection; use `patch` or `monkeypatch` only for intentionally tight coupling
 
 ## TypeScript / Vue / Vitest
 
-- One unit (Vue component, composable, class or function) per production file
-- Name test files `<filename>.spec.ts` in a directory `__tests__/` next to the tested file
+- Name test files `<filename>.spec.ts` in a `__tests__/` directory next to the tested file
 - Structure
-  - Use a top-level `describe` block to group tests per unit, like `describe('<Component>'`
-  - Use nested `describe` blocks to specify the business scenario,
-    like `describe('given <precondition>'` or `describe('when <description_of_parameters>'`
-  - Setup in the nearest nested `beforeEach`
-  - `it` contains only the action and assertion
-  - Describe expectations in third-person present tense, like `it('does something'`
-- Parametrization: Use `it.each` / `describe.each` for logically equivalent cases with different inputs
-- Never use `await flushPromises()` or `await nextTick()`;
-  await the specific concrete promise the code under test is waiting on,
-  or the specific time being advanced (e.g. `vi.advanceTimersByTimeAsync(...)`)
-- Mount a representative Vue component in the first `beforeEach`,
-  change reactive props with `await wrapper.setProps()`
-- Render real child components; stub a child only if it:
-  - Needs dependencies the test would otherwise provide
-  - Loads data asynchronously
-  - Would force assertions on its internals
-- Avoid module mocks; if necessary, use `vi.mock()` at module scope
-  and reset mocks in the first `beforeEach` (below the top-level `describe`)
+  - Group tests per unit in a top-level `describe('<Component>', ...)`
+  - Nest `describe('given <precondition>', ...)` or `describe('when <scenario>', ...)` for the business scenario
+  - Put setup in the nearest `beforeEach`; keep `it` to the action and assertion
+  - Describe expectations in third-person present tense, like `it('does something', ...)`
+- Use `it.each` / `describe.each` only for logically equivalent cases
+- Never use `await flushPromises()` or `await nextTick()`; await the concrete promise or advance timers with `vi.advanceTimersByTimeAsync(...)`
+- Mount a representative Vue component in the first `beforeEach`; change reactive props with `await wrapper.setProps()`
+- Render real child components; stub a child only if it needs dependencies the test would otherwise provide, loads data asynchronously, or would force assertions on its internals
+- Avoid module mocks; if necessary, call `vi.mock()` at module scope and reset mocks in the first `beforeEach`
 - Only assert what is or isn't rendered when it's conditional
 
-## C# / NUnit
+## Dart / Flutter
 
-- Mirror the production directory and namespace structure
-- Name test files and `[TestFixture]` classes `<Unit>Tests`
-- Name tests after the method and business scenario, like `<Method>_Given<Precondition>` or `<Method>_When<Scenario>`
-  - Do not include the expected result in the name; assertions already express it
-- Initialize the unit under test and fresh test doubles in `[SetUp]`
-- Dispose resources in `[TearDown]`
-- Use `AwesomeAssertions` (`.Should()`, `ThrowAsync<T>()`)
-- Parametrization
-  - Use `[TestCase]` for simple values and `[TestCaseSource]` with `TestCaseData` for complex inputs
-  - Name non-trivial cases with `TestName` or `.SetName(...)`
-  - Avoid parametrizing logically different cases
-  - Do not use conditionals in tests; split the test instead
-- Use `Moq` only for interface/abstract dependencies that cannot be passed as simple stubs or fakes
+- Mirror the `lib/` or `lib/src/` directory structure under `test/`, naming test files `<filename>_test.dart`
+- Structure
+  - Group tests per unit in a top-level `group('<Unit>', ...)`
+  - Nest `group('given <precondition>', ...)` or `group('when <scenario>', ...)` for the non-technical business scenario
+  - Initialize the unit under test and fresh test doubles in the nearest `setUp`; dispose resources in `tearDown`
+  - Keep `test` / `testWidgets` to the action and assertion, describing expectations in third-person present tense (`test('returns ...', ...)`)
+- Parametrize logically equivalent inputs by looping over a list of cases inside `group` to register one `test` per case
+- Widgets (`testWidgets`)
+  - Pump a representative widget wrapped in the minimal required ancestors; use `tester.pump(duration)` for specific frames or timers and `tester.pumpAndSettle()` only when waiting for finite animations to finish
+  - Render real child widgets; replace a child only if it needs dependencies the test would otherwise provide, loads data asynchronously, or would force assertions on its internals
+  - Prefer semantic, text, or type finders (`find.bySemanticsLabel`, `find.text`, `find.byType`) over `Key`s unless the `Key` is part of the contract
+  - Only assert what is or isn't rendered (`findsOneWidget` / `findsNothing`) when it's conditional
+- Pass hand-written stubs, fakes, or spies implementing the interface directly to the tested code rather than using mocking libraries
 
 <!-- /by-tech-stack -->
 
 ## Changing Existing Tests
 
+- Test and name only current behavior; when behavior is removed, delete its tests rather than asserting the old behavior no longer happens
 - Preserve the business purpose of existing tests
 - Preserve the structure of existing tests, but suggest changes if they violate these rules
 - Keep test names in sync with their contents

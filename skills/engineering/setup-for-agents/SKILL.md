@@ -28,7 +28,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether the Triage labels section runs at all.
 - Monorepo signals: a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. These are present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
-- Repo context: project overview, tech stack, and test setup (from README, manifests, scripts, and existing files).
+- Repo context: project overview, tech stack, whether it contains library code, application code, or both, and test setup (from README, manifests, scripts, and existing files).
 
 ### 2. Domain glossary
 
@@ -69,7 +69,7 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found monorepo signals. Then confirm which layout they want.
 
-**Section E: Testing and tech stack.** Never skip `docs/testing.md` silently. If exploration couldn't determine the tech stack (for example, an empty or nearly empty repo), ask the user which tech stack they plan to use, or whether this repo won't have automated tests.
+**Section E: Tech stack, project kind, and testing.** Never skip `docs/testing.md` silently. If exploration couldn't determine the tech stack (for example, an empty or nearly empty repo), ask the user which tech stack they plan to use, whether the repo contains library code, application code, or both, and whether it will have automated tests.
 
 **Section F: Contradictions with existing `AGENTS.md`.** If `AGENTS.md` already exists and any existing instruction contradicts [agent-instructions.md](./agent-instructions.md), list each contradiction and ask the user how to resolve it via `asking`.
 
@@ -79,7 +79,7 @@ Show the user a draft of `AGENTS.md` (or the merged changes if it already exists
 
 ### 5. Write
 
-For every template in this skill folder that applies, fill in any bracketed placeholders, resolve conditional blocks (`<!-- ... -->`) based on the choices above, and strip all fence comments from the written files.
+For every template in this skill folder that applies, fill in any bracketed placeholders, resolve conditional blocks and inline instructions in HTML comments (`<!-- ... -->`) based on exploration and the choices above, and strip all such comments from the written files.
 
 **`AGENTS.md`** (from [agent-instructions.md](./agent-instructions.md)):
 
