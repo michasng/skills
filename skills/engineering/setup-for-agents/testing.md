@@ -3,14 +3,17 @@
 ## General Rules
 
 - Add or update tests with every behavior change
-- Verify at the cheapest meaningful test level: unit, component, integration, or acceptance
-- Cover module boundaries and cross-module contracts at component, integration, or acceptance level, not only with unit tests
+- Verify behavior at the cheapest meaningful test level; each level proves its own scope:
+  - **Unit**: a single module's contract, edge cases, and complex behavior in isolation
+  - **Component**: collaborating modules wired together using representative scenarios (happy path, critical error paths, and cross-unit interactions)
+  - **Integration**: real boundaries with external systems, storage, or infrastructure (queries, serialization, protocol contracts)
+  - **Acceptance**: end-to-end user-facing flows proving the system works as a whole
 - Cover behavior, not data; avoid duplicating declarations in tests
 - Keep tests isolated and order-independent; use cleanup only to release resources, not to restore isolation
 - Never use arbitrary waits; await the specific concrete future, promise, or event, or advance fake time explicitly
 - Follow **Arrange-Act-Assert (AAA)** and avoid conditionals in tests (split into separate tests instead)
 - Assert on **public contracts** (precise return values, exceptions and messages, state changes, required external calls) and invariants not statically guaranteed by the type system, never on implementation details (internal call counts, private or intermediate state)
-- If internals need direct coverage, extract a separate unit or test them through the public contract
+- Extract and unit-test a sub-module when it has its own meaningful contract or complex behavior; cover small internal helpers through the parent's public contract
 
 ## Unit Tests
 
